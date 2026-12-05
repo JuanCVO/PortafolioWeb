@@ -1,50 +1,126 @@
-import {
-  SiNodedotjs,
-  SiJavascript,
-  SiHtml5,
-  SiCss3,
-  SiTailwindcss,
-  SiReact,
-  SiNextdotjs,
-  SiPhp,
-  SiMysql,
-  SiPostgresql,
-  SiGit,
-  SiGithub,
-  SiJira,
-} from "react-icons/si";
+"use client";
 
-const technologies = [
-  { name: "Node.js", icon: <SiNodedotjs className="text-green-500 w-16 h-16" /> },
-  { name: "JavaScript", icon: <SiJavascript className="text-yellow-400 w-16 h-16" /> },
-  { name: "HTML5", icon: <SiHtml5 className="text-orange-500 w-16 h-16" /> },
-  { name: "CSS3", icon: <SiCss3 className="text-blue-500 w-16 h-16" /> },
-  { name: "Tailwind CSS", icon: <SiTailwindcss className="text-cyan-400 w-16 h-16" /> },
-  { name: "React.js", icon: <SiReact className="text-cyan-300 w-16 h-16" /> },
-  { name: "Next.js", icon: <SiNextdotjs className="text-white w-16 h-16" /> },
-  { name: "PHP", icon: <SiPhp className="text-indigo-400 w-16 h-16" /> },
-  { name: "MySQL", icon: <SiMysql className="text-blue-600 w-16 h-16" /> },
-  { name: "PostgreSQL", icon: <SiPostgresql className="text-sky-700 w-16 h-16" /> },
-  { name: "Git", icon: <SiGit className="text-orange-600 w-16 h-16" /> },
-  { name: "GitHub", icon: <SiGithub className="text-gray-300 w-16 h-16" /> },
-  { name: "Jira", icon: <SiJira className="text-blue-500 w-16 h-16" /> },
+import { motion } from "framer-motion";
+
+type Tech = { name: string; color: string };
+type TechGroup = {
+  key: string;
+  title: { es: string; en: string };
+  learning?: boolean;
+  items: Tech[];
+};
+
+export const techGroups: TechGroup[] = [
+  {
+    key: "frontend",
+    title: { es: "Frontend", en: "Frontend" },
+    items: [
+      { name: "React", color: "#61dafb" },
+      { name: "Next.js", color: "#ffffff" },
+      { name: "TypeScript", color: "#3178c6" },
+      { name: "HTML", color: "#e34c26" },
+      { name: "CSS", color: "#7e57c2" },
+      { name: "Vue.js", color: "#42b883" },
+      { name: "Tailwind CSS", color: "#38bdf8" },
+      { name: "shadcn/ui", color: "#e6edf3" },
+      { name: "Framer Motion", color: "#ff4f9c" },
+      { name: "React Hook Form", color: "#ec5990" },
+      { name: "Zod", color: "#5b8def" },
+    ],
+  },
+  {
+    key: "backend",
+    title: { es: "Backend", en: "Backend" },
+    items: [
+      { name: "Node.js", color: "#68a063" },
+      { name: "Express", color: "#e6edf3" },
+      { name: "Prisma", color: "#5a67d8" },
+      { name: "APIs REST", color: "#58a6ff" },
+      { name: "Microservicios", color: "#a371f7" },
+      { name: "JWT", color: "#d63aff" },
+      { name: "PHP", color: "#777bb4" },
+    ],
+  },
+  {
+    key: "data",
+    title: { es: "Datos", en: "Data" },
+    items: [
+      { name: "SQL", color: "#f7b955" },
+      { name: "PostgreSQL", color: "#5b8dd6" },
+      { name: "NoSQL", color: "#3fb950" },
+      { name: "Python", color: "#4b8bbe" },
+      { name: "Pandas", color: "#e70488" },
+      { name: "NumPy", color: "#4dabcf" },
+    ],
+  },
+  {
+    key: "tools",
+    title: { es: "Herramientas", en: "Tools" },
+    items: [
+      { name: "Git y GitHub", color: "#f05032" },
+      { name: "Jira", color: "#2684ff" },
+      { name: "Vercel", color: "#ffffff" },
+    ],
+  },
+  {
+    key: "ai",
+    title: { es: "IA en mi flujo de trabajo", en: "AI in my workflow" },
+    items: [
+      { name: "Claude Code", color: "#d97757" },
+      { name: "GitHub Copilot", color: "#a371f7" },
+      { name: "Azure AI (AI-900)", color: "#0078d4" },
+    ],
+  },
+  {
+    key: "learning",
+    title: { es: "Aprendiendo ahora", en: "Learning now" },
+    learning: true,
+    items: [
+      { name: "Jest", color: "#e5534b" },
+      { name: "Playwright", color: "#2ead33" },
+      { name: "React Native", color: "#61dafb" },
+      { name: "APIs de LLM", color: "#f7b955" },
+      { name: "Docker", color: "#2496ed" },
+      { name: "MCP", color: "#d97757" },
+    ],
+  },
 ];
 
-export default function TechStack() {
+export const techCount = new Set(techGroups.flatMap((g) => g.items.map((t) => t.name))).size;
+
+export default function TechStack({ lang }: { lang: "es" | "en" }) {
+  let index = 0;
   return (
-    <section className="py-16 bg-[#1e293b] text-center">
-      <h2 className="text-3xl font-bold mb-10">Mis tecnologías</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 justify-items-center">
-        {technologies.map((tech) => (
-          <div
-            key={tech.name}
-            className="flex flex-col items-center justify-center bg-[#0f172a] p-6 rounded-2xl shadow-lg hover:scale-105 transition-transform"
+    <div className="space-y-5">
+      {techGroups.map((group) => (
+        <div key={group.key}>
+          <h3
+            className={`font-display mb-2.5 text-[0.875rem] uppercase ${
+              group.learning ? "text-[#3fb950]" : "text-[#8b949e]"
+            }`}
           >
-            {tech.icon}
-            <span className="mt-2 text-sm">{tech.name}</span>
+            {group.learning ? "> " : ""}
+            {group.title[lang]}
+            {group.learning && <span className="blink">_</span>}
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {group.items.map((t) => (
+              <motion.span
+                key={t.name}
+                className={`pixel-btn inline-flex cursor-default items-center gap-2 border bg-[#0d1117] px-2.5 py-1.5 text-xs font-medium text-[#e6edf3] ${
+                  group.learning ? "border-dashed border-[#3fb950]/60" : "border-[#30363d]"
+                }`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index++ * 0.02 }}
+              >
+                <span className="h-2.5 w-2.5 shrink-0" style={{ backgroundColor: t.color }} />
+                {t.name}
+              </motion.span>
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      ))}
+    </div>
   );
 }

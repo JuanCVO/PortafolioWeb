@@ -1,209 +1,155 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
-html {
-  scroll-behavior: smooth;
+/* ── Base: GitHub Dark con alma retro ─────────────────────────── */
+body {
+  background-color: #0d1117;
+  background-image:
+    linear-gradient(rgba(88, 166, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 166, 255, 0.035) 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: #e6edf3;
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+::selection {
+  background: #1f6feb;
+  color: #fff;
 }
 
-:root {
-  --font-sans: var(--font-open-sans);
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* 🔮 LUCES FLOTANTES */
-body::before,
-body::after,
-body::backdrop,
-body::marker,
-body::selection {
+/* Líneas de escaneo CRT, muy sutiles */
+body::after {
   content: "";
   position: fixed;
-  border-radius: 9999px;
-  filter: blur(120px);
-  opacity: 0.4;
-  z-index: -10;
-  animation: float 12s ease-in-out infinite alternate;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
-/* Luz 1 */
-body::before {
-  top: 10%;
-  left: 15%;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, oklch(0.696 0.17 162.48) 0%, transparent 70%);
-  animation-delay: 0s;
+/* Todo es cuadrado y de bordes gruesos (sin CSS en capa → gana a las utilidades) */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+.border { border-width: 2px; }
+.border-b { border-bottom-width: 2px; }
+.border-t { border-top-width: 2px; }
+
+/* ── Utilidades ───────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+}
+.font-display.uppercase {
+  letter-spacing: 0.04em;
 }
 
-/* Luz 2 */
-body::after {
-  bottom: 20%;
-  right: 20%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, oklch(0.769 0.188 70.08) 0%, transparent 70%);
-  animation-delay: 6s;
+.pixel-box {
+  box-shadow: 4px 4px 0 0 #010409;
 }
 
-/* Luz 3 extra */
-body::backdrop {
-  top: 50%;
-  left: 70%;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, oklch(0.488 0.243 264.376) 0%, transparent 70%);
-  animation: float2 15s ease-in-out infinite alternate;
+.pixel-btn {
+  box-shadow: 3px 3px 0 0 #010409;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), border-color 0.1s steps(2),
+    color 0.1s steps(2), background-color 0.1s steps(2);
+}
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 #010409;
+}
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 #010409;
 }
 
-/* Luz 4 extra */
-body::marker {
-  bottom: 40%;
-  left: 10%;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, oklch(0.828 0.189 84.429) 0%, transparent 70%);
-  animation: float3 18s ease-in-out infinite alternate;
+.pixel-card {
+  box-shadow: 3px 3px 0 0 #010409;
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), border-color 0.12s steps(2);
+}
+.pixel-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 #010409;
 }
 
-@keyframes float {
-  from {
-    transform: translateY(0) translateX(0);
-  }
+.pixel-img {
+  image-rendering: pixelated;
+}
+
+.blink {
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
   to {
-    transform: translateY(30px) translateX(-40px);
+    visibility: hidden;
   }
 }
 
-@keyframes float2 {
-  from {
-    transform: translateY(0) translateX(0);
-  }
-  to {
-    transform: translateY(-40px) translateX(50px);
-  }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Destello que cruza el botón al pasar el cursor, por pasos */
+.pixel-shine {
+  position: relative;
+  overflow: hidden;
+}
+.pixel-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.pixel-shine:hover::after {
+  animation: pixel-shine 0.6s steps(8) 1;
+}
+@keyframes pixel-shine {
+  to { transform: translateX(560%); }
 }
 
-@keyframes float3 {
-  from {
-    transform: translateY(0) translateX(0);
-  }
-  to {
-    transform: translateY(50px) translateX(-60px);
-  }
+/* Franja de bloques de color que avanza por pasos */
+.pixel-stripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #58a6ff 0 16px,
+    #3fb950 16px 32px,
+    #f7b955 32px 48px,
+    #f78166 48px 64px
+  );
+  background-size: 64px 100%;
+  animation: pixel-stripe 1.6s steps(4) infinite;
+}
+@keyframes pixel-stripe {
+  to { background-position-x: 64px; }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #0d1117; border-left: 2px solid #30363d; }
+::-webkit-scrollbar-thumb { background: #30363d; border: 2px solid #0d1117; }
+::-webkit-scrollbar-thumb:hover { background: #58a6ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blink { animation: none; }
+  .pixel-stripe { animation: none; }
+  .pixel-shine:hover::after { animation: none; }
+  .pixel-btn, .pixel-card { transition: none; }
+}
+
+/* Tamaño base: en escritorio todo el texto (rem) crece un poco para leerse sin esfuerzo */
+html { font-size: 16px; }
+@media (min-width: 768px) {
+  html { font-size: 18px; }
 }
